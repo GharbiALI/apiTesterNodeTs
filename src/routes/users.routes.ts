@@ -1,8 +1,9 @@
 import { Router, Request, Response } from "express";
 import { users } from "../db/memoryDB";
+import {createUserMiddleware} from "../src/middleware/user.middleware";
 const router = Router();
 
-router.post("/", (req: Request, res: Response) => {
+router.post("/",createUserMiddleware, (req: Request, res: Response) => {
   const { name, email } = req.body;
   if (!name || !email) {
     return res.status(400).json({ message: "Name and email are required" });
@@ -18,6 +19,7 @@ router.get("/", (req: Request, res: Response) => {
 
 router.get("/:id", (req: Request, res: Response) => {
   const id = Number(req.params.id);
+
   const user = users.find((u) => u.id === id);
   if (!user) return res.status(404).json({ message: "User not found" });
   res.status(200).json(user);
