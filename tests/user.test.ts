@@ -1,6 +1,6 @@
 import request from "supertest";
 import app from "../src/app";
-import { users } from "../db/memoryDB";
+import { users } from "../src/db/memoryDB";
 
 describe("User API Integration Tests", () => {
   beforeEach(() => {
